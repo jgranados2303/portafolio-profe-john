@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-50"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula Pedagógica UG — Plataforma de Pedagogía, Didáctica y Metodología</title>
+    <!-- Tailwind CSS CDN -->
+    
+    <script>
+        window.tailwind = {config: null}; tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ug: {
+                            blue: '#003366',
+                            gold: '#D4AF37',
+                            light: '#004A99',
+                            dark: '#002244',
+                            accent: '#2563EB'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    
+    <!-- JSZip for exporting packages -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-12{margin-top:3rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-full{height:100%}.h-10{height:2.5rem}.h-12{height:3rem}.h-2\.5{height:0.625rem}.h-20{height:5rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-\[600px\]{height:600px}.min-h-screen{min-height:100vh}.min-h-\[450px\]{min-height:450px}.w-1\/4{width:25%}.w-1\/5{width:20%}.w-10{width:2.5rem}.w-12{width:3rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.max-w-\[85\%\]{max-width:85%}.max-w-md{max-width:28rem}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.border-collapse{border-collapse:collapse}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-4 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem * var(--tw-space-x-reverse));margin-left:calc(1rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded-b-2xl{border-bottom-right-radius:1rem;border-bottom-left-radius:1rem}.rounded-t-2xl{border-top-left-radius:1rem;border-top-right-radius:1rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-b-4{border-bottom-width:4px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/60{border-color:rgb(51 65 85 / 0.6)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-ug-gold{--tw-border-opacity:1;border-color:rgb(212 175 55 / var(--tw-border-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-900{--tw-bg-opacity:1;background-color:rgb(120 53 15 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-900{--tw-bg-opacity:1;background-color:rgb(30 58 138 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-emerald-900{--tw-bg-opacity:1;background-color:rgb(6 78 59 / var(--tw-bg-opacity, 1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-rose-900{--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-ug-blue{--tw-bg-opacity:1;background-color:rgb(0 51 102 / var(--tw-bg-opacity, 1))}.bg-ug-dark{--tw-bg-opacity:1;background-color:rgb(0 34 68 / var(--tw-bg-opacity, 1))}.bg-ug-gold{--tw-bg-opacity:1;background-color:rgb(212 175 55 / var(--tw-bg-opacity, 1))}.bg-ug-gold\/20{background-color:rgb(212 175 55 / 0.2)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-ug-blue{--tw-gradient-from:#003366 var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 51 102 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-slate-800{--tw-gradient-to:rgb(30 41 59 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1e293b var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-ug-dark{--tw-gradient-to:#002244 var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-2{padding-bottom:0.5rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pl-2{padding-left:0.5rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.align-top{vertical-align:top}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-rose-100{--tw-text-opacity:1;color:rgb(255 228 230 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-ug-blue{--tw-text-opacity:1;color:rgb(0 51 102 / var(--tw-text-opacity, 1))}.text-ug-dark{--tw-text-opacity:1;color:rgb(0 34 68 / var(--tw-text-opacity, 1))}.text-ug-gold{--tw-text-opacity:1;color:rgb(212 175 55 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-ug-blue:hover{--tw-border-opacity:1;border-color:rgb(0 51 102 / var(--tw-border-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-700:hover{--tw-bg-opacity:1;background-color:rgb(126 34 206 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-ug-dark:hover{--tw-bg-opacity:1;background-color:rgb(0 34 68 / var(--tw-bg-opacity, 1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.hover\:text-ug-blue:hover{--tw-text-opacity:1;color:rgb(0 51 102 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-ug-blue:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(0 51 102 / var(--tw-ring-opacity, 1))}.focus\:ring-ug-blue\/50:focus{--tw-ring-color:rgb(0 51 102 / 0.5)}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:space-x-4 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem * var(--tw-space-x-reverse));margin-left:calc(1rem * calc(1 - var(--tw-space-x-reverse)))}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:text-left{text-align:left}}@media (min-width: 1024px){.lg\:col-span-1{grid-column:span 1 / span 1}.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style><link rel="stylesheet" href="mejoras.css"></head>
+<body class="h-full text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Top Header -->
+    <header class="bg-ug-dark text-white border-b-4 border-ug-gold sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand / Logo -->
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-ug-blue rounded-xl border-2 border-ug-gold flex items-center justify-center text-ug-gold font-bold text-2xl shadow-inner">
+                        UG
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <h1 class="text-xl font-extrabold tracking-tight text-white">AULA PEDAGÓGICA UG</h1>
+                            <span class="bg-ug-gold text-ug-dark text-xs font-bold px-2 py-0.5 rounded shadow">v3.0</span>
+                        </div>
+                        <p class="text-xs text-slate-300 font-medium hidden sm:block">
+                            Plataforma Docente &amp; Investigadora • <span class="text-ug-gold">Universidad de Guayaquil</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Academic Directorship Badge -->
+                <div class="hidden md:flex items-center space-x-3 bg-slate-900/60 border border-slate-700/60 rounded-xl p-2.5 text-xs text-slate-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="award" aria-hidden="true" class="lucide lucide-award w-5 h-5 text-ug-gold"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg>
+                    <div>
+                        <p class="font-semibold text-slate-100">Responsable Académico:</p>
+                        <p class="text-slate-300">Dr. John Fernando Granados Romero</p>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center space-x-3">
+                    <button id="btn-api-key" onclick="toggleApiKeyModal()" class="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-600 px-3 py-2 rounded-lg transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="key" aria-hidden="true" class="lucide lucide-key w-4 h-4 text-ug-gold"><path d="m2 21 9.6-9.6"></path><path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19"></path><circle cx="15.5" cy="7.5" r="5.5"></circle></svg>
+                        <span class="hidden sm:inline">Configurar API Gemini</span>
+                    </button>
+                    <a href="https://www.ug.edu.ec" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center space-x-1 text-xs text-slate-300 hover:text-white transition">
+                        <span>Portal UG</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" aria-hidden="true" class="lucide lucide-external-link w-3.5 h-3.5"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-ug-blue border-t border-slate-800 text-sm font-medium overflow-x-auto custom-scrollbar">
+            <div class="max-w-7xl mx-auto px-4 flex space-x-1 sm:space-x-4">
+                <button onclick="switchTab('tab-pedagogia')" id="nav-tab-pedagogia" class="tab-btn active text-white border-b-2 border-ug-gold py-3 px-4 flex items-center space-x-2 font-semibold transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="book-open" aria-hidden="true" class="lucide lucide-book-open w-4 h-4"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg>
+                    <span>1. Planificación &amp; Didáctica</span>
+                </button>
+                <button onclick="switchTab('tab-investigacion')" id="nav-tab-investigacion" class="tab-btn text-slate-300 hover:text-white border-b-2 border-transparent py-3 px-4 flex items-center space-x-2 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="microscope" aria-hidden="true" class="lucide lucide-microscope w-4 h-4"><path d="M6 18h8"></path><path d="M3 22h18"></path><path d="M14 22a7 7 0 1 0 0-14h-1"></path><path d="M9 14h2"></path><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"></path><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"></path></svg>
+                    <span>2. Metodología de Investigación</span>
+                </button>
+                <button onclick="switchTab('tab-laboratorio')" id="nav-tab-laboratorio" class="tab-btn text-slate-300 hover:text-white border-b-2 border-transparent py-3 px-4 flex items-center space-x-2 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" aria-hidden="true" class="lucide lucide-sparkles w-4 h-4 text-ug-gold"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+                    <span>3. Asistente IA Gemini</span>
+                </button>
+                <button onclick="switchTab('tab-evaluacion')" id="nav-tab-evaluacion" class="tab-btn text-slate-300 hover:text-white border-b-2 border-transparent py-3 px-4 flex items-center space-x-2 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-square" aria-hidden="true" class="lucide lucide-check-square w-4 h-4"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"></path><path d="m9 11 3 3L22 4"></path></svg>
+                    <span>4. Evaluación &amp; Rúbricas</span>
+                </button>
+                <button onclick="switchTab('tab-export')" id="nav-tab-export" class="tab-btn text-slate-300 hover:text-white border-b-2 border-transparent py-3 px-4 flex items-center space-x-2 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download w-4 h-4"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+                    <span>5. Exportar recursos</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <section class="welcome"><div><p class="eyebrow">ESPACIO DE TRABAJO DOCENTE</p><h2>De una idea a una experiencia de aprendizaje</h2><p>Planifica, investiga y evalúa con criterios claros. Tus borradores se guardan en este dispositivo.</p></div><div class="toolbar"><button onclick="descargarProyecto()">Guardar respaldo</button><button onclick="document.getElementById('importar').click()">Restaurar respaldo</button><input hidden id="importar" type="file" accept="application/json"><span id="save-status" role="status">Guardado local activo</span></div></section><a class="skip" href="#contenido">Saltar al contenido</a><!-- Banner Info institucional -->
+        <div class="bg-gradient-to-r from-ug-blue via-slate-800 to-ug-dark text-white p-4 rounded-xl shadow-sm mb-6 flex flex-col md:flex-row items-center justify-between gap-4 border border-slate-700">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 bg-ug-gold/20 rounded-lg text-ug-gold">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" aria-hidden="true" class="lucide lucide-graduation-cap w-6 h-6"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg>
+                </div>
+                <div>
+                    <h2 class="text-base font-bold text-slate-100">Portal Educativo Interactivo para la Formación Superior</h2>
+                    <p class="text-xs text-slate-300">Herramientas de apoyo docente. Revisa y adapta cada propuesta a tu contexto y normativa institucional.</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2 text-xs bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-700 font-mono">
+                <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse"></span>
+                <span>Gemini API: <strong id="status-api-key" class="text-emerald-400">Sin configurar</strong></span>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 1: PLANIFICACIÓN & DIDÁCTICA ==================== -->
+        <div id="tab-pedagogia" class="tab-content space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Sidebar Tools -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="glass-panel rounded-2xl p-5 shadow-sm space-y-4 border border-slate-200">
+                        <h3 class="text-base font-bold text-ug-blue flex items-center space-x-2 border-b pb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sliders" aria-hidden="true" class="lucide lucide-sliders w-5 h-5 text-ug-gold"><path d="M10 8h4"></path><path d="M12 21v-9"></path><path d="M12 8V3"></path><path d="M17 16h4"></path><path d="M19 12V3"></path><path d="M19 21v-5"></path><path d="M3 14h4"></path><path d="M5 10V3"></path><path d="M5 21v-7"></path></svg>
+                            <span>Configuración del Microplan</span>
+                        </h3>
+                        
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Asignatura</label>
+                            <select id="plan-asignatura" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-ug-blue focus:outline-none">
+                                <option value="Pedagogía General">Pedagogía General y Superior</option>
+                                <option value="Didáctica Universitaria">Didáctica y Diseño Curricular</option>
+                                <option value="Metodología de la Investigación I">Metodología de la Investigación I</option>
+                                <option value="Metodología de la Investigación II">Metodología de la Investigación II (Tesis)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Carrera / Facultad (UG)</label>
+                            <input type="text" id="plan-carrera" value="Facultad de Filosofía, Letras y Ciencias de la Educación" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-ug-blue">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Unidad Curricular / Tema</label>
+                            <input type="text" id="plan-tema" value="El Aprendizaje Basado en Problemas (ABP) en Educación Superior" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-ug-blue">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nivel Cognitivo (Taxonomía de Bloom)</label>
+                            <select id="plan-bloom" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-ug-blue">
+                                <option value="Recordar / Comprender">1. Recordar / Comprender (Conocimiento base)</option>
+                                <option value="Aplicar">2. Aplicar (Procedimental / Casos)</option>
+                                <option value="Analizar" selected="">3. Analizar (Juicio crítico / Desglose)</option>
+                                <option value="Evaluar / Crear">4. Evaluar / Crear (Propuestas / Proyectos)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Duración y Modalidad</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="text" id="plan-horas" value="4 Horas / Semana" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs">
+                                <select id="plan-modalidad" class="bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs">
+                                    <option value="Presencial">Presencial</option>
+                                    <option value="Híbrida">Híbrida / B-Learning</option>
+                                    <option value="Virtual">En Línea / En vivo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button onclick="generarMicroplanificacion()" class="w-full bg-ug-blue hover:bg-ug-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cpu" aria-hidden="true" class="lucide lucide-cpu w-4 h-4 text-ug-gold"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg>
+                            <span>Generar Alineación Constructiva</span>
+                        </button>
+                    </div>
+
+                    <!-- Taxonomía de Objetivos Rápidos -->
+                    <div class="glass-panel rounded-2xl p-5 shadow-sm border border-slate-200">
+                        <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3 flex items-center justify-between">
+                            <span>Verbos Recomendados Bloom</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="book" aria-hidden="true" class="lucide lucide-book w-4 h-4 text-ug-gold"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path></svg>
+                        </h4>
+                        <div class="flex flex-wrap gap-1.5 text-xs">
+                            <span onclick="insertarVerbo('Sintetizar')" class="cursor-pointer bg-blue-50 text-blue-700 hover:bg-blue-100 px-2 py-1 rounded-md font-mono">Sintetizar</span>
+                            <span onclick="insertarVerbo('Fundamentar')" class="cursor-pointer bg-blue-50 text-blue-700 hover:bg-blue-100 px-2 py-1 rounded-md font-mono">Fundamentar</span>
+                            <span onclick="insertarVerbo('Formular')" class="cursor-pointer bg-blue-50 text-blue-700 hover:bg-blue-100 px-2 py-1 rounded-md font-mono">Formular</span>
+                            <span onclick="insertarVerbo('Evaluar')" class="cursor-pointer bg-blue-50 text-blue-700 hover:bg-blue-100 px-2 py-1 rounded-md font-mono">Evaluar</span>
+                            <span onclick="insertarVerbo('Diseñar')" class="cursor-pointer bg-blue-50 text-blue-700 hover:bg-blue-100 px-2 py-1 rounded-md font-mono">Diseñar</span>
+                            <span onclick="insertarVerbo('Contrastar')" class="cursor-pointer bg-blue-50 text-blue-700 hover:bg-blue-100 px-2 py-1 rounded-md font-mono">Contrastar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Display -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="glass-panel rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <div class="flex items-center justify-between border-b pb-4 mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900" id="micro-title">SÍLABO Y MATRIZ DE ALINEACIÓN DE CLASE</h3>
+                                <p class="text-xs text-slate-500">Modelo de Biggs: Objetivos, Actividades de Aprendizaje y Evaluación Auténtica.</p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="copiarAlPortapapeles('plan-output')" class="p-2 text-slate-600 hover:text-ug-blue hover:bg-slate-100 rounded-lg transition" title="Copiar al portapapeles">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy w-4 h-4"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                                </button>
+                                <button onclick="limpiarPlanificacion()" class="p-2 text-slate-600 hover:text-rose-600 hover:bg-slate-100 rounded-lg transition" title="Restablecer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rotate-ccw" aria-hidden="true" class="lucide lucide-rotate-ccw w-4 h-4"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Editable Worksheet area -->
+                        <div id="plan-output" contenteditable="true" class="bg-white p-6 rounded-xl border border-slate-200 min-h-[450px] text-xs leading-relaxed space-y-4 focus:outline-none focus:ring-2 focus:ring-ug-blue/50" spellcheck="false">
+                            <div class="text-center pb-4 border-b">
+                                <h2 class="text-base font-bold text-ug-blue">UNIVERSIDAD DE GUAYAQUIL</h2>
+                                <h3 class="text-xs font-semibold text-slate-600 uppercase tracking-widest">Vicerrectorado Académico • PLAN DE CLASE / MICROPLANIFICACIÓN</h3>
+                                <p class="text-[11px] text-slate-400 mt-1">Supervisión Pedagógica: Dr. John Fernando Granados Romero</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 bg-slate-50 p-3 rounded-lg text-slate-700">
+                                <div><strong>Carrera:</strong> <span id="disp-carrera">Facultad de Filosofía, Letras y Ciencias de la Educación</span></div>
+                                <div><strong>Asignatura:</strong> <span id="disp-asignatura">Pedagogía General y Superior</span></div>
+                                <div><strong>Tema:</strong> <span id="disp-tema">El Aprendizaje Basado en Problemas (ABP) en Educación Superior</span></div>
+                                <div><strong>Nivel Taxonómico:</strong> <span id="disp-bloom">Analizar</span></div>
+                            </div>
+
+                            <h4 class="font-bold text-slate-800 border-l-4 border-ug-gold pl-2 uppercase text-[11px]">1. Objetivos de Aprendizaje de la Sesión</h4>
+                            <p class="text-slate-700">
+                                Al finalizar la sesión, el estudiante será capaz de <strong>analizar las fases metodológicas del Aprendizaje Basado en Problemas (ABP)</strong> mediante el desglose de casos reales universitarios, evaluando su pertinenia en el marco de la educación contemporánea.
+                            </p>
+
+                            <h4 class="font-bold text-slate-800 border-l-4 border-ug-gold pl-2 uppercase text-[11px]">2. Secuencia Didáctica (Alineación Constructiva)</h4>
+                            
+                            <table class="w-full text-left border-collapse border border-slate-200 text-xs">
+                                <thead>
+                                    <tr class="bg-ug-blue text-white">
+                                        <th class="p-2 border">Fase / Tiempo</th>
+                                        <th class="p-2 border">Actividades Docente / Estudiante</th>
+                                        <th class="p-2 border">Recursos &amp; Tecnologías</th>
+                                        <th class="p-2 border">Evaluación Auténtica</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-semibold bg-slate-50">Iniciación / Anticipación<br><span class="text-[10px] text-slate-500">(20 min)</span></td>
+                                        <td class="p-2">
+                                            • Presentación de un caso problemático real de deserción universitaria.<br>
+                                            • Lluvia de ideas mediante preguntas generadoras.
+                                        </td>
+                                        <td class="p-2">Pizarra interactiva, mentimeter o formularios rápidos.</td>
+                                        <td class="p-2">Diagnóstico formativo (Participación inicial).</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 font-semibold bg-slate-50">Desarrollo / Construcción<br><span class="text-[10px] text-slate-500">(90 min)</span></td>
+                                        <td class="p-2">
+                                            • Trabajo colaborativo en pequeños grupos de investigación.<br>
+                                            • Análisis de los 7 pasos del ABP aplicado al caso asignado.<br>
+                                            • Socialización de esquemas analíticos.
+                                        </td>
+                                        <td class="p-2">Guía didáctica, plataforma Moodle UG, artículos científicos.</td>
+                                        <td class="p-2">Rúbrica de trabajo colaborativo y coevaluación en equipo.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 font-semibold bg-slate-50">Consolidación / Cierre<br><span class="text-[10px] text-slate-500">(30 min)</span></td>
+                                        <td class="p-2">
+                                            • Plenaria de síntesis conceptual.<br>
+                                            • Retroalimentación guiada por el docente.<br>
+                                            • Conclusiones metacognitivas.
+                                        </td>
+                                        <td class="p-2">Mapa conceptual interactivo en pantalla.</td>
+                                        <td class="p-2">Ticket de salida (Pregunta de reflexión metacognitiva).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h4 class="font-bold text-slate-800 border-l-4 border-ug-gold pl-2 uppercase text-[11px]">3. Adaptaciones de Accesibilidad e Inclusión</h4>
+                            <p class="text-slate-600">
+                                Garantía de subtítulos en materiales audiovisuales, lectura accesible de guías PDF y opciones de evaluación multiformato (oral o escrita) para diversidad de estilos de aprendizaje.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 2: METODOLOGÍA DE LA INVESTIGACIÓN ==================== -->
+        <div id="tab-investigacion" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Parameters Sidebar -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="glass-panel rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-base font-bold text-ug-blue flex items-center space-x-2 border-b pb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="compass" aria-hidden="true" class="lucide lucide-compass w-5 h-5 text-ug-gold"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></svg>
+                            <span>Diseño de Investigación</span>
+                        </h3>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Enfoque Metodológico</label>
+                            <select id="inv-enfoque" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-ug-blue">
+                                <option value="Cuantitativo">Cuantitativo (Medición, Estadístico)</option>
+                                <option value="Cualitativo">Cualitativo (Interpretativo, Fenomenológico)</option>
+                                <option value="Mixto" selected="">Mixto (CUAN-CUAL Integrado)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Alcance o Alcance del Estudio</label>
+                            <select id="inv-alcance" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-ug-blue">
+                                <option value="Exploratorio">Exploratorio</option>
+                                <option value="Descriptivo">Descriptivo</option>
+                                <option value="Correlacional">Correlacional</option>
+                                <option value="Explicativo / Propositivo" selected="">Explicativo / Propositivo</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Problema de Investigación / Idea</label>
+                            <textarea id="inv-problema" rows="3" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-ug-blue" placeholder="Describa brevemente el problema...">Limitado rendimiento en competencias investigativas de los estudiantes universitarios de educación básica.</textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Variable Independiente / Dimensión A</label>
+                            <input type="text" id="inv-v1" value="Estrategias de Aprendizaje Basado en Proyectos" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Variable Dependiente / Dimensión B</label>
+                            <input type="text" id="inv-v2" value="Desarrollo de Competencias Investigativas Formativas" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs">
+                        </div>
+
+                        <button onclick="generarMatrizConsistencia()" class="w-full bg-ug-blue hover:bg-ug-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="git-merge" aria-hidden="true" class="lucide lucide-git-merge w-4 h-4 text-ug-gold"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M6 21V9a9 9 0 0 0 9 9"></path></svg>
+                            <span>Generar Matriz de Consistencia</span>
+                        </button>
+                    </div>
+
+                    <!-- Guías de Formato APA 7 -->
+                    <div class="glass-panel rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                        <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-text" aria-hidden="true" class="lucide lucide-file-text w-4 h-4 text-ug-gold"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                            <span>Generador Citas APA 7</span>
+                        </h4>
+                        <p class="text-[11px] text-slate-500">Genera una plantilla rápida para citar fuentes bibliográficas científicas.</p>
+                        <button onclick="insertarCitaAPA()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold py-1.5 px-3 rounded-lg border transition text-center">
+                            Insertar Estructura Cita Libro / Artículo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Display area -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="glass-panel rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <div class="flex items-center justify-between border-b pb-4 mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">MATRIZ DE CONSISTENCIA METODOLÓGICA &amp; OPERACIONALIZACIÓN</h3>
+                                <p class="text-xs text-slate-500">Articulación de Título, Problema, Objetivos, Hipótesis y Operacionalización de Variables.</p>
+                            </div>
+                            <button onclick="copiarAlPortapapeles('matriz-output')" class="p-2 text-slate-600 hover:text-ug-blue hover:bg-slate-100 rounded-lg transition" title="Copiar">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy w-4 h-4"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                            </button>
+                        </div>
+
+                        <div id="matriz-output" contenteditable="true" class="bg-white p-6 rounded-xl border border-slate-200 min-h-[450px] text-xs leading-relaxed space-y-4 focus:outline-none">
+                            <div class="text-center pb-3 border-b">
+                                <h3 class="text-sm font-bold text-ug-blue">UNIVERSIDAD DE GUAYAQUIL — DIRECCIÓN DE INVESTIGACIÓN</h3>
+                                <p class="text-xs font-semibold text-slate-600">MATRIZ DE CONSISTENCIA LÓGICO-METODOLÓGICA</p>
+                            </div>
+
+                            <!-- Resumen del proyecto -->
+                            <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-1">
+                                <p><strong>Título Propuesto:</strong> <span id="disp-inv-titulo">Estrategias de Aprendizaje Basado en Proyectos y su incidencia en el Desarrollo de Competencias Investigativas Formativas</span></p>
+                                <p><strong>Enfoque y Alcance:</strong> <span id="disp-inv-enfoque">Mixto - Explicativo / Propositivo</span></p>
+                            </div>
+
+                            <!-- Tabla Matriz -->
+                            <table class="w-full text-left border-collapse border border-slate-200 text-xs">
+                                <thead>
+                                    <tr class="bg-ug-blue text-white">
+                                        <th class="p-2 border w-1/4">Problema</th>
+                                        <th class="p-2 border w-1/4">Objetivos</th>
+                                        <th class="p-2 border w-1/4">Hipótesis / Preguntas</th>
+                                        <th class="p-2 border w-1/4">Metodología &amp; Técnicas</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="p-2 border align-top bg-slate-50">
+                                            <strong>General:</strong><br>
+                                            ¿De qué manera las Estrategias de Aprendizaje Basado en Proyectos inciden en el Desarrollo de Competencias Investigativas Formativas en los estudiantes?
+                                        </td>
+                                        <td class="p-2 border align-top">
+                                            <strong>General:</strong><br>
+                                            Determinar la incidencia de las Estrategias de Aprendizaje Basado en Proyectos en el Desarrollo de Competencias Investigativas Formativas.
+                                        </td>
+                                        <td class="p-2 border align-top bg-slate-50">
+                                            <strong>H1:</strong> Existe una incidencia significativa entre la aplicación del Aprendizaje Basado en Proyectos y la mejora de las competencias investigativas.
+                                        </td>
+                                        <td class="p-2 border align-top">
+                                            • <strong>Población/Muestra:</strong> Estudiantes de grado UG.<br>
+                                            • <strong>Técnica:</strong> Encuesta estructurada y Cuestionario Likert.<br>
+                                            • <strong>Instrumento:</strong> Escala validada por juicio de expertos.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h4 class="font-bold text-slate-800 border-l-4 border-ug-gold pl-2 uppercase text-[11px]">Operacionalización de Variables</h4>
+                            <table class="w-full text-left border-collapse border border-slate-200 text-xs">
+                                <thead>
+                                    <tr class="bg-slate-800 text-white">
+                                        <th class="p-2 border">Variable</th>
+                                        <th class="p-2 border">Definición Conceptual</th>
+                                        <th class="p-2 border">Dimensiones</th>
+                                        <th class="p-2 border">Indicadores</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-2 border font-semibold">V. Independiente:<br>Aprendizaje Basado en Proyectos</td>
+                                        <td class="p-2 border">Metodología activa centrada en la resolución de problemas reales estructurados en fases.</td>
+                                        <td class="p-2 border">• Planificación<br>• Trabajo Colaborativo<br>• Ejecución de Proyecto</td>
+                                        <td class="p-2 border">• Delimitación de metas<br>• Asignación de roles<br>• Cumplimiento de entregables</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border font-semibold">V. Dependiente:<br>Competencias Investigativas</td>
+                                        <td class="p-2 border">Conjunto de conocimientos, habilidades y actitudes para el descubrimiento y argumentación científica.</td>
+                                        <td class="p-2 border">• Búsqueda bibliográfica<br>• Búsqueda empírica<br>• Redacción científica</td>
+                                        <td class="p-2 border">• Uso de bases indexadas<br>• Manejo de datos<br>• Normas APA 7</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 3: ASISTENTE IA GEMINI PEDAGÓGICO ==================== -->
+        <div id="tab-laboratorio" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Prompt Presets Sidebar -->
+                <div class="lg:col-span-1 space-y-4">
+                    <div class="glass-panel rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-base font-bold text-ug-blue flex items-center space-x-2 border-b pb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bot" aria-hidden="true" class="lucide lucide-bot w-5 h-5 text-ug-gold"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
+                            <span>Asistente Pedagógico IA</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Interactúa con el modelo <strong>Gemini 3 Flash</strong> afinado para consultas educativas, diseño instruccional y revisión de proyectos de titulación.
+                        </p>
+
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-slate-700 uppercase">Plantillas Rápidas:</label>
+                            
+                            <button onclick="cargarPrompt('rubrica')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition text-xs font-medium text-slate-700 flex items-center space-x-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle" aria-hidden="true" class="lucide lucide-check-circle w-4 h-4 text-blue-600"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg>
+                                <span>Diseñar Rúbrica para Ensayos Académicos</span>
+                            </button>
+
+                            <button onclick="cargarPrompt('estudio-caso')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition text-xs font-medium text-slate-700 flex items-center space-x-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-question" aria-hidden="true" class="lucide lucide-file-question w-4 h-4 text-emerald-600"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M12 17h.01"></path><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"></path></svg>
+                                <span>Generar Caso Didáctico para Discusión</span>
+                            </button>
+
+                            <button onclick="cargarPrompt('feedback-tesis')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition text-xs font-medium text-slate-700 flex items-center space-x-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" aria-hidden="true" class="lucide lucide-message-square w-4 h-4 text-purple-600"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg>
+                                <span>Retroalimentación para Avance de Tesis</span>
+                            </button>
+
+                            <button onclick="cargarPrompt('adaptacion-dua')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 transition text-xs font-medium text-slate-700 flex items-center space-x-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="accessibility" aria-hidden="true" class="lucide lucide-accessibility w-4 h-4 text-amber-600"><circle cx="16" cy="4" r="1"></circle><path d="m18 19 1-7-6 1"></path><path d="m5 8 3-3 5.5 3-2.36 3.5"></path><path d="M4.24 14.5a5 5 0 0 0 6.88 6"></path><path d="M13.76 17.5a5 5 0 0 0-6.88-6"></path></svg>
+                                <span>Adaptación DUA (Diseño Universal)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl text-amber-800 text-xs space-y-1">
+                        <p class="font-bold flex items-center space-x-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="alert-triangle" aria-hidden="true" class="lucide lucide-alert-triangle w-4 h-4 text-amber-600"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+                            <span>Aviso de Ética e IA Responsable</span>
+                        </p>
+                        <p>Las respuestas son generadas por IA. Es deber del docente y estudiante verificar citas, normas de la Universidad de Guayaquil y adaptar el contenido a su contexto específico.</p>
+                    </div>
+                </div>
+
+                <!-- Chat Workarea -->
+                <div class="lg:col-span-2">
+                    <div class="glass-panel rounded-2xl shadow-sm border border-slate-200 flex flex-col h-[600px]">
+                        <!-- Chat Header -->
+                        <div class="p-4 border-b bg-slate-50 rounded-t-2xl flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-3 h-3 bg-emerald-500 rounded-full animate-ping"></div>
+                                <span class="text-xs font-bold text-slate-800">Chat Pedagógico Gemini IA</span>
+                            </div>
+                            <button onclick="limpiarChat()" class="text-xs text-slate-500 hover:text-slate-800 flex items-center space-x-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2 w-3.5 h-3.5"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                <span>Limpiar conversación</span>
+                            </button>
+                        </div>
+
+                        <!-- Chat Messages Container -->
+                        <div id="chat-box" class="flex-grow p-4 overflow-y-auto space-y-4 text-xs custom-scrollbar">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-ug-blue text-ug-gold flex items-center justify-center font-bold text-xs flex-shrink-0">
+                                    IA
+                                </div>
+                                <div class="bg-slate-100 rounded-2xl p-3 max-w-[85%] text-slate-700 leading-relaxed border border-slate-200">
+                                    ¡Hola! Soy tu asistente pedagógico y metodológico institucional. Puedo ayudarte a redactar justificaciones científicas, diseñar secuencias didácticas, elaborar rúbricas o adaptar contenidos para la Universidad de Guayaquil. ¿En qué trabajaremos hoy?
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input Box -->
+                        <div class="p-4 border-t bg-white rounded-b-2xl space-y-2">
+                            <div class="flex space-x-2">
+                                <textarea id="chat-input" rows="2" class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-ug-blue focus:outline-none resize-none" placeholder="Escribe tu consulta pedagógica o metodológica aquí..."></textarea>
+                                <button onclick="enviarMensajeChat()" id="btn-send-chat" class="bg-ug-blue hover:bg-ug-dark text-white px-4 rounded-xl flex items-center justify-center shadow transition flex-shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" aria-hidden="true" class="lucide lucide-send w-4 h-4 text-ug-gold"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+                                </button>
+                            </div>
+                            <div class="flex justify-between items-center text-[10px] text-slate-400">
+                                <span>Presiona Enviar para consultar el modelo Gemini.</span>
+                                <span>Soporta texto y tablas Markdown</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 4: EVALUACIÓN & RÚBRICAS ==================== -->
+        <div id="tab-evaluacion" class="tab-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="glass-panel rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-base font-bold text-ug-blue flex items-center space-x-2 border-b pb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-square" aria-hidden="true" class="lucide lucide-check-square w-5 h-5 text-ug-gold"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"></path><path d="m9 11 3 3L22 4"></path></svg>
+                            <span>Generador de Rúbricas</span>
+                        </h3>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Producto / Entregable a Evaluar</label>
+                            <select id="rub-producto" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs">
+                                <option value="Ensayo Académico Crítico">Ensayo Académico Crítico</option>
+                                <option value="Defensa Oral de Anteproyecto de Tesis">Defensa Oral de Anteproyecto de Tesis</option>
+                                <option value="Informe de Informe de Laboratorio / Práctica">Informe de Práctica Preprofesional</option>
+                                <option value="Exposición y Presentación Multimedia">Exposición Multimedia con Caso</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Escala de Valoración</label>
+                            <select id="rub-escala" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs">
+                                <option value="4 Niveles (Excelente, Bueno, Regular, Deficiente)">4 Niveles (Sobresaliente, Notable, Aprobado, Insuficiente)</option>
+                                <option value="3 Niveles (Alto, Medio, Bajo)">3 Niveles (Alto, Medio, Bajo)</option>
+                            </select>
+                        </div>
+
+                        <button onclick="generarRubricaMatriz()" class="w-full bg-ug-blue hover:bg-ug-dark text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="grid" aria-hidden="true" class="lucide lucide-grid w-4 h-4 text-ug-gold"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>
+                            <span>Construir rúbrica analítica</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <div class="glass-panel rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <div class="flex items-center justify-between border-b pb-4 mb-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">RÚBRICA DE EVALUACIÓN AUTÉNTICA</h3>
+                                <p class="text-xs text-slate-500">Criterios e indicadores descriptivos alineados con el Modelo Pedagógico UG.</p>
+                            </div>
+                            <button onclick="copiarAlPortapapeles('rubrica-output')" class="p-2 text-slate-600 hover:text-ug-blue hover:bg-slate-100 rounded-lg transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy w-4 h-4"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                            </button>
+                        </div>
+
+                        <div id="rubrica-output" contenteditable="true" class="bg-white p-6 rounded-xl border border-slate-200 min-h-[450px] text-xs leading-relaxed space-y-4 focus:outline-none">
+                            <div class="text-center pb-3 border-b">
+                                <h3 class="text-sm font-bold text-ug-blue">UNIVERSIDAD DE GUAYAQUIL — INSTRUMENTO DE EVALUACIÓN</h3>
+                                <p class="text-xs font-semibold text-slate-600">RÚBRICA ANALÍTICA DE APRENDIZAJE</p>
+                            </div>
+
+                            <table class="w-full text-left border-collapse border border-slate-200 text-xs">
+                                <thead>
+                                    <tr class="bg-slate-800 text-white">
+                                        <th class="p-2 border w-1/5">Criterio / Ponderación</th>
+                                        <th class="p-2 border bg-emerald-900 text-emerald-100">Sobresaliente (10-9)</th>
+                                        <th class="p-2 border bg-blue-900 text-blue-100">Notable (8-7)</th>
+                                        <th class="p-2 border bg-amber-900 text-amber-100">Aprobado (6-5)</th>
+                                        <th class="p-2 border bg-rose-900 text-rose-100">Insuficiente (&lt;5)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-2 border font-bold bg-slate-50">1. Fundamentación Teórica y Argumentación (35%)</td>
+                                        <td class="p-2 border">Demuestra un dominio riguroso de la teoría, respaldando los argumentos con citas de bases científicas indexadas.</td>
+                                        <td class="p-2 border">Presenta argumentos claros respaldados en literatura académica pertinente.</td>
+                                        <td class="p-2 border">Menciona conceptos teóricos pero carece de profundidad argumentativa.</td>
+                                        <td class="p-2 border">No utiliza referentes teóricos válidos o incurre en afirmaciones empíricas sin sustento.</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2 border font-bold bg-slate-50">2. Estructura y Rigor Metodológico (35%)</td>
+                                        <td class="p-2 border">Sigue de manera impecable la estructura académica (Sugerencias APA 7), con articulación coherente entre apartados.</td>
+                                        <td class="p-2 border">Estructura organizada con mínimos detalles de formato o secuencia.</td>
+                                        <td class="p-2 border">Estructura parcialmente desorganizada, faltando cohesión sintáctica.</td>
+                                        <td class="p-2 border">Desorganización severa, incumpliendo las pautas formales solicitadas.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border font-bold bg-slate-50">3. Propuesta o Aporte Crítico (30%)</td>
+                                        <td class="p-2 border">Aporta reflexiones originales, soluciones innovadoras y viables contextualizadas a la realidad ecuatoriana.</td>
+                                        <td class="p-2 border">Propone reflexiones críticas contextualizadas de forma satisfactoria.</td>
+                                        <td class="p-2 border">Aportes descriptivos repetitivos sin valor crítico agregado.</td>
+                                        <td class="p-2 border">Ausencia de propuestas o conclusiones originales.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 5: EXPORTADOR SCORM / H5P ==================== -->
+        <div id="tab-export" class="tab-content hidden space-y-6">
+            <div class="glass-panel rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="package" aria-hidden="true" class="lucide lucide-package w-6 h-6 text-ug-gold"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><path d="m7.5 4.27 9 5.15"></path></svg>
+                        <span>Generador y Exportador de Contenidos Interactivos</span>
+                    </h3>
+                    <p class="text-xs text-slate-500">Convierte tus microplanificaciones, guías e instrumentos en paquetes estándar compatibles con la plataforma Moodle UG (SCORM 1.2 / H5P / Web Standalone).</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- SCORM Card -->
+                    <div class="border border-slate-200 bg-slate-50 rounded-2xl p-5 hover:border-ug-blue transition space-y-3">
+                        <div class="w-10 h-10 bg-blue-100 text-ug-blue rounded-xl flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="archive" aria-hidden="true" class="lucide lucide-archive w-5 h-5"><rect width="20" height="5" x="2" y="3" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-800">Paquete SCORM 1.2 ZIP</h4>
+                        <p class="text-xs text-slate-500">Empaqueta la lección con manifiesto imsmanifest.xml para subir directamente a Moodle UG y registrar avances del estudiante.</p>
+                        <button onclick="exportarSCORM()" class="w-full bg-ug-blue hover:bg-ug-dark text-white text-xs font-bold py-2 px-3 rounded-lg shadow transition flex items-center justify-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download w-4 h-4"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+                            <span>Descargar Paquete SCORM</span>
+                        </button>
+                    </div>
+
+                    <!-- H5P Card -->
+                    <div class="border border-slate-200 bg-slate-50 rounded-2xl p-5 hover:border-ug-blue transition space-y-3">
+                        <div class="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-xl flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers" aria-hidden="true" class="lucide lucide-layers w-5 h-5"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-800">Estructura Interactiva HTML / H5P</h4>
+                        <p class="text-xs text-slate-500">Obtén un archivo HTML autónomo listo para embeber en Moodle, blogs o recursos docentes sin dependencias.</p>
+                        <button onclick="exportarHTMLAutonomo()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 px-3 rounded-lg shadow transition flex items-center justify-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code" aria-hidden="true" class="lucide lucide-code w-4 h-4"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg>
+                            <span>Descargar HTML Interactivo</span>
+                        </button>
+                    </div>
+
+                    <!-- PDF / Word Export -->
+                    <div class="border border-slate-200 bg-slate-50 rounded-2xl p-5 hover:border-ug-blue transition space-y-3">
+                        <div class="w-10 h-10 bg-purple-100 text-purple-700 rounded-xl flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="printer" aria-hidden="true" class="lucide lucide-printer w-5 h-5"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg>
+                        </div>
+                        <h4 class="font-bold text-sm text-slate-800">Impresión / PDF Académico</h4>
+                        <p class="text-xs text-slate-500">Prepara una versión imprimible limpia con el membrete institucional de la Universidad de Guayaquil.</p>
+                        <button onclick="imprimirContenido()" class="w-full bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold py-2 px-3 rounded-lg shadow transition flex items-center justify-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-text" aria-hidden="true" class="lucide lucide-file-text w-4 h-4"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                            <span>Imprimir / Imprimir en PDF</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Configuración API Key Gemini -->
+    <div id="modal-api-key" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4 border border-slate-200">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-base font-bold text-ug-blue flex items-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="key" aria-hidden="true" class="lucide lucide-key w-5 h-5 text-ug-gold"><path d="m2 21 9.6-9.6"></path><path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19"></path><circle cx="15.5" cy="7.5" r="5.5"></circle></svg>
+                    <span>Configuración de Gemini API</span>
+                </h3>
+                <button onclick="toggleApiKeyModal()" class="text-slate-400 hover:text-slate-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="x" aria-hidden="true" class="lucide lucide-x w-5 h-5"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                </button>
+            </div>
+            
+            <p class="text-xs text-slate-600 leading-relaxed">
+                La IA requiere conexión y una clave propia. La clave se conserva solo en memoria durante esta sesión. No introduzcas datos personales de estudiantes. Para un sitio público, utiliza un servicio de servidor que proteja la clave.
+            </p>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Clave de API de Gemini</label>
+                <label for="api-model">Modelo disponible en tu cuenta</label><input id="api-model" value="gemini-3-flash-preview" autocomplete="off"><input type="password" id="custom-api-key" placeholder="AIzaSy..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-ug-blue">
+            </div>
+
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="toggleApiKeyModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-xl">Cancelar</button>
+                <button onclick="guardarApiKey()" class="px-4 py-2 text-xs font-bold bg-ug-blue text-white rounded-xl hover:bg-ug-dark transition">Guardar Configuración</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-ug-dark text-slate-400 text-xs border-t border-slate-800 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <div>
+                <p class="text-slate-200 font-bold">AULA PEDAGÓGICA UG — Universidad de Guayaquil</p>
+                <p class="text-[11px] text-slate-400">Responsable Académico: Dr. John Fernando Granados Romero</p>
+            </div>
+            <div class="text-[11px] text-slate-400">
+                <p>Desarrollado para la excelencia académica e innovación docente universitaria.</p>
+                <p class="mt-0.5"><a href="https://www.ug.edu.ec" target="_blank" class="text-ug-gold hover:underline">www.ug.edu.ec</a> • Ecuador</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>let customGeminiKey="";function insertarVerbo(verbo){const out=document.getElementById('plan-output');out.focus();document.execCommand('insertText',false,verbo+' ')}function imprimirContenido(){window.print()}</script>
+
+<script src="mejoras.js"></script><script src="modo-publico.js"></script></body></html>

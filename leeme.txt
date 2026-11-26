@@ -1,0 +1,20 @@
+PORTAFOLIO DOCENTE DE JOHN FERNANDO GRANADOS ROMERO
+
+Abre index.html para recorrer los cinco proyectos. No requiere instalación.
+
+PUBLICACIÓN
+El enlace existente https://johngranadosromero.com/ responde, pero las cinco rutas de esta actividad devolvieron 404 durante la revisión. Este paquete aún no está publicado.
+1. Respalda el despliegue actual desde tu cuenta de Netlify. La nueva portada sustituye la actual si se publica en la raíz.
+2. Abre el proyecto EXISTENTE johngranadosromero en Netlify y entra en Deploys.
+3. Arrastra la carpeta portafolio-john-granados completa, con index.html directamente en su raíz. No crees un sitio nuevo si quieres conservar el enlace.
+4. Revisa /perfil/, /h5p/, /scorm/, /tutor/ y /recurso-final/ en incógnito y celular.
+5. Captura el panel real de Netlify y añádelo al informe. No se ha simulado esta evidencia.
+
+ALCANCE
+Los recursos son nuevas versiones funcionales creadas para este paquete. No se recibieron los productos originales de las tareas 1 a 3. h5p/ contiene una actividad HTML propia, NO una exportación original de Lumi. Si se exige ese producto, reemplaza el contenido de h5p/ por la exportación HTML de Lumi y conserva index.html. El tutor usa preguntas programadas, no IA generativa. Aula Pedagógica en modo público no solicita claves; la copia local separada sí permite configurar una clave en memoria.
+
+SCORM
+El ZIP juego-pedagogico-scorm12.zip incluye manifiesto y recursos. La nota se transmite únicamente al ejecutarse en un LMS compatible. La comunicación real con Moodle queda pendiente de validación.
+
+PRIVACIDAD
+No se incluyen claves API, datos de estudiantes ni fotografías externas. Los borradores de Aula Pedagógica se guardan localmente y pueden descargarse como JSON. No introducir información sensible.
